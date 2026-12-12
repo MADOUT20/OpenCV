@@ -1,4 +1,4 @@
-# OpenCV Color Detection and Tracking
+# OpenCV Computer Vision Projects
 
 [![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
@@ -10,102 +10,105 @@
   </a>
 </p>
 
-## Overview
+A collection of hands-on computer-vision projects built with Python and OpenCV. Each script is in the repository root so it is easy to find and run.
 
-This project uses OpenCV and Python to detect and track colored objects through a live webcam feed. The application converts each camera frame from BGR to HSV, creates a mask for configured color ranges, identifies large contours, and draws persistent tracking points on the output image.
+## Projects
 
-The project demonstrates a practical computer-vision workflow including:
+### 1. Color Detection and Tracking
 
-- Live webcam capture
-- BGR to HSV color conversion
-- HSV threshold masks
-- Contour detection and area filtering
-- Object position calculation
-- Real-time canvas drawing
+Detects configured colors in a live camera feed using HSV thresholding, finds object contours, and draws colored tracking marks on the frame.
 
-<p align="center">
-  <img src="./assets/color-tracking-flow.svg" alt="Color detection pipeline" width="850">
-</p>
-
-## Detectable Colors
-
-| Color | Tracking ID | Display Color |
-|:---:|:---:|:---:|
-| Orange | 0 | Orange |
-| Magenta | 1 | Magenta |
-| Green | 2 | Green |
-| Blue | 3 | Blue |
+- Converts each frame from BGR to HSV.
+- Filters orange, magenta, green, and blue color ranges.
+- Finds object centers and draws tracking points.
 
 <p align="center">
-  <img src="./assets/tracking-palette.svg" alt="Tracked color palette" width="700">
+  <img src="./assets/color-tracking-flow.svg" alt="Color tracking flow: webcam, HSV conversion, color mask, contours, and tracking marks" width="850">
 </p>
 
-## How It Works
+<p align="center">
+  <img src="./assets/tracking-palette.svg" alt="Orange, magenta, green, and blue tracking colors" width="700">
+</p>
 
-1. The webcam frame is captured and copied for display.
-2. The frame is converted to the HSV color space.
-3. `cv2.inRange()` creates a binary mask for every configured color.
-4. External contours are found with `cv2.findContours()`.
-5. Small regions are ignored when their contour area is below `500` pixels.
-6. Each detected object's center is stored and drawn onto the result frame.
+Run:
+
+```bash
+python COLOR_DETECTION_AND_TRACKING.py
+```
+
+Press `Q` to close the window.
+
+### 2. Document Scanner
+
+Finds the largest four-corner page-like contour in the camera image and transforms it into a flattened, top-down scan.
+
+- Uses grayscale conversion, blur, Canny edges, dilation, and erosion.
+- Selects the largest contour with four corners.
+- Applies a perspective transform to produce a 540 × 640 scan.
+- Uses the default webcam (camera index `0`).
+
+<p align="center">
+  <img src="./assets/document-scanner-flow.svg" alt="Document scanner flow: camera image, edge detection, page contour, and perspective-corrected scan" width="850">
+</p>
+
+Run:
+
+```bash
+python DOCUMENT_SCANNER.PY
+```
+
+Press `Q` to close the scanner.
+
+### 3. Number Plate Detection
+
+Uses OpenCV's Russian number-plate Haar cascade to detect plates in video frames, highlight detections, and show a cropped region of interest.
+
+- Uses `Resources/haarcascade_russian_plate_number.xml` if present; otherwise uses the cascade bundled with OpenCV.
+- Uses `Resources/video12.mp4` when present; otherwise opens the default webcam.
+- Press `S` to save the most recently detected plate crop to `Resources/Scanned/`.
+
+<p align="center">
+  <img src="./assets/number-plate-detection-flow.svg" alt="Number plate detection flow: video or webcam, grayscale frame, Haar cascade, plate crop, and saved image" width="850">
+</p>
+
+Run:
+
+```bash
+python NUMBER_PLATE_DETECTION.py
+```
 
 ## Quick Start
 
 ```bash
-# Clone the repository
 git clone https://github.com/MADOUT20/OpenCV.git
 cd OpenCV
-
-# Install dependencies
-pip install opencv-python numpy
-
-# Run the project
-python PROJECTS/COLOR_DETECTION_AND_TRACKING.py
+python -m pip install opencv-python numpy
 ```
 
-Press `Q` to close the live OpenCV window.
+Run any of the three commands above from the repository root. The webcam-based projects need camera access. The number-plate detector can use the optional video and cascade files in `Resources/`.
 
-## Project Structure
+## Repository Layout
 
 ```text
 OpenCV/
-|-- PROJECTS/
-|   `-- COLOR_DETECTION_AND_TRACKING.py
-|-- assets/
-|   |-- color-tracking-flow.svg
-|   `-- tracking-palette.svg
-`-- ReadMe.md
+|-- COLOR_DETECTION_AND_TRACKING.py
+|-- DOCUMENT_SCANNER.PY
+|-- NUMBER_PLATE_DETECTION.py
+|-- ReadMe.md
+`-- assets/
+    |-- color-tracking-flow.svg
+    |-- document-scanner-flow.svg
+    |-- number-plate-detection-flow.svg
+    `-- tracking-palette.svg
 ```
 
-## Technologies
+## Learn More
 
-<div align="center">
-
-[![OpenCV Docs](https://img.shields.io/badge/OpenCV-Documentation-5C3EE8?style=flat-square)](https://docs.opencv.org/)
-[![Python](https://img.shields.io/badge/Python-Language-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![NumPy](https://img.shields.io/badge/NumPy-Arrays-013243?style=flat-square&logo=numpy&logoColor=white)](https://numpy.org/)
-[![Tutorials](https://img.shields.io/badge/OpenCV-Tutorials-1A73E8?style=flat-square)](https://docs.opencv.org/4.x/d9/df8/tutorial_root.html)
-
-</div>
-
-## OpenCV Resources
-
-- [OpenCV Official Website](https://opencv.org/)
-- [OpenCV Python Documentation](https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html)
-- [Image and Video I/O](https://docs.opencv.org/4.x/d0/da7/tutorial_table_of_content_core.html)
-- [Image Processing Tutorials](https://docs.opencv.org/4.x/d2/d96/tutorial_py_table_of_contents_imgproc.html)
-
-## Requirements
-
-- Python 3.10 or newer
-- A working webcam
-- OpenCV
-- NumPy
+[![OpenCV Website](https://img.shields.io/badge/OpenCV-Official%20Website-5C3EE8?style=flat-square&logo=opencv&logoColor=white)](https://opencv.org/)
+[![OpenCV Docs](https://img.shields.io/badge/OpenCV-Documentation-1A73E8?style=flat-square)](https://docs.opencv.org/4.x/)
+[![Python](https://img.shields.io/badge/Python-Official%20Site-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![NumPy](https://img.shields.io/badge/NumPy-Official%20Site-013243?style=flat-square&logo=numpy&logoColor=white)](https://numpy.org/)
 
 ## Author
 
 **Siddharth Chillapwar**
-
-<p align="center">
-  <sub>Built with OpenCV and Python for real-time computer vision exploration.</sub>
-</p>
