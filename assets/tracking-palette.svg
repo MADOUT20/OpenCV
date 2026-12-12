@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="180" viewBox="0 0 700 180">
+  <rect width="700" height="180" rx="18" fill="#F6F8FA"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <g>
+      <circle cx="105" cy="75" r="38" fill="#FF9933"/>
+      <rect x="55" y="125" width="100" height="32" rx="16" fill="#FFF0E3"/>
+      <text x="105" y="146" fill="#9A4D12" font-size="14" font-weight="700">ORANGE</text>
+    </g>
+    <g>
+      <circle cx="275" cy="75" r="38" fill="#FF00FF"/>
+      <rect x="225" y="125" width="100" height="32" rx="16" fill="#FFE5FF"/>
+      <text x="275" y="146" fill="#8F008F" font-size="14" font-weight="700">MAGENTA</text>
+    </g>
+    <g>
+      <circle cx="445" cy="75" r="38" fill="#00CC44"/>
+      <rect x="395" y="125" width="100" height="32" rx="16" fill="#DCFCE7"/>
+      <text x="445" y="146" fill="#166534" font-size="14" font-weight="700">GREEN</text>
+    </g>
+    <g>
+      <circle cx="615" cy="75" r="38" fill="#0066FF"/>
+      <rect x="565" y="125" width="100" height="32" rx="16" fill="#DBEAFE"/>
+      <text x="615" y="146" fill="#1E40AF" font-size="14" font-weight="700">BLUE</text>
+    </g>
+  </g>
+</svg>
